@@ -104,6 +104,9 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
+MEDIA_URL = '/pdf_media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'pdf_media')
+
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
