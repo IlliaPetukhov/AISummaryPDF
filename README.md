@@ -1,4 +1,4 @@
-```markdown
+
 # 📄 PDF Summary AI
 
 PDF Summary AI is a simple web API that allows users to upload PDF documents (up to 50MB, 100 pages) and get an AI-generated summary using the OpenAI API via OpenRouter. This app is built with Django REST Framework.
@@ -192,4 +192,3 @@ AISummaryPDF/
 
 **Illia Petukhov**  
 [GitHub Profile](https://github.com/IlliaPetukhov)
-```
