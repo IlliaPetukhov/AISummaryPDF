@@ -10,7 +10,7 @@ class PdfViewset(ModelViewSet):
         session_key = self.request.session.session_key
         if not session_key:
             return PdfAISummary.objects.none()
-        return PdfAISummary.objects.filter(session_id=session_key)
+        return PdfAISummary.objects.filter(session_id=session_key)[:5]
     
     def get_serializer_class(self):
         if self.action == "list" or self.action == "retrieve":
