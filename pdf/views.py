@@ -1,9 +1,10 @@
 from rest_framework.viewsets import ModelViewSet
 from pdf.models import PdfAISummary
 from pdf.serializers import PdfSerializerGet, PdfSerializerPost
+from pdf.services import PdfProcess
 
 class PdfViewset(ModelViewSet):
-    http_method_names = ["get", "post"]
+    http_method_names = ["get", "post", "delete"]
 
     def get_queryset(self):
         session_key = self.request.session.session_key
@@ -12,7 +13,7 @@ class PdfViewset(ModelViewSet):
         return PdfAISummary.objects.filter(session_id=session_key)
     
     def get_serializer_class(self):
-        if self.action == "list":
+        if self.action == "list" or self.action == "retrieve":
             return PdfSerializerGet
         
         return PdfSerializerPost
@@ -23,4 +24,8 @@ class PdfViewset(ModelViewSet):
             self.request.session.create()
             session_key = self.request.session.session_key
             
-        serializer.save(session_id=session_key)
+
+        instance = serializer.save(session_id=session_key)
+        process_pdf = PdfProcess(instance.file.path)
+        instance.ai_summary=process_pdf.process()
+        instance.save()
