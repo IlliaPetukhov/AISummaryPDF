@@ -13,7 +13,7 @@ class PdfViewset(ModelViewSet):
         return PdfAISummary.objects.filter(session_id=session_key)[:5]
     
     def get_serializer_class(self):
-        if self.action == "list" or self.action == "retrieve":
+        if self.action in ["list", "retrieve", "destroy"]:
             return PdfSerializerGet
         
         return PdfSerializerPost
