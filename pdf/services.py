@@ -38,6 +38,17 @@ class PdfProcess:
         self.text_page = []
         self.ai_summary = ""
 
+    def extract_file_text(self):
+        try:
+            with fitz.open(self.file_path) as file:
+                for page in file:
+                    self.text_page.append({f"page: {page.number + 1}": f"text: {page.get_text('text')}"})
+ 
+        except Exception as e:
+            print(f"Error opening or reading PDF file {self.file_path}: {e}")
+    
+    
+
     
     
     
