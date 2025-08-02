@@ -5,6 +5,7 @@ import openai
 import os
 import json
 
+
 load_dotenv()
 
 client = openai.OpenAI(

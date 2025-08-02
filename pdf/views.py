@@ -3,9 +3,15 @@ from pdf.models import PdfAISummary
 from pdf.serializers import PdfSerializerGet, PdfSerializerPost
 from pdf.services import PdfProcess
 
+
 class PdfViewset(ModelViewSet):
+    throttle_scope = "pdf_post"
     http_method_names = ["get", "post", "delete"]
 
+    def get_throttles(self):
+        if self.action == "create": 
+            return super().get_throttles()
+        return []
     def get_queryset(self):
         session_key = self.request.session.session_key
         if not session_key:

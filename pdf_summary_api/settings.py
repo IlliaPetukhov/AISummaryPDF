@@ -55,6 +55,15 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+REST_FRAMEWORK = {
+    'DEFAULT_THROTTLE_CLASSES': [
+        'rest_framework.throttling.ScopedRateThrottle',
+    ],
+    'DEFAULT_THROTTLE_RATES': {
+        'pdf_post': '1/minute',
+    }
+}
+
 ROOT_URLCONF = 'pdf_summary_api.urls'
 
 TEMPLATES = [
