@@ -31,6 +31,13 @@ def ai_request(system_message: str, user_message: str):
     
 
 
+class PdfProcess:
+    def __init__(self, file_path: str, chunk_size: int = 3):
+        self.file_path = file_path
+        self.chunk_size = chunk_size
+        self.text_page = []
+        self.ai_summary = ""
 
+    
     
     
