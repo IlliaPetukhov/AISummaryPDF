@@ -5,7 +5,7 @@ import fitz
 class PdfSerializerGet(serializers.ModelSerializer):
     class Meta:
         model = PdfAISummary
-        fields = ["file", "ai_summary", "created_at", "session_id"]
+        fields = ["id", "file", "ai_summary", "created_at", "session_id"]
 
 
 class PdfSerializerPost(serializers.ModelSerializer):
