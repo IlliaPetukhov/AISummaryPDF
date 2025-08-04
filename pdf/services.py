@@ -4,8 +4,10 @@ import fitz
 import openai
 import os
 import json
+import logging
 
 
+logger = logging.getLogger(__name__)
 load_dotenv()
 
 client = openai.OpenAI(
@@ -24,11 +26,11 @@ def ai_request(system_message: str, user_message: str):
             {"role": "user", "content": user_message}
             ]
         )
-        print("Done")
+        logger.info("Successful AI request")
         return response.choices[0].message.content
 
     except Exception as e:
-        print(f"Error with model {e}")
+        logger.error(f"Error with model request {e}")
         return f"Error with model {e}"
     
 
@@ -47,7 +49,8 @@ class PdfProcess:
                     self.text_page.append({f"page: {page.number + 1}": f"text: {page.get_text('text')}"})
  
         except Exception as e:
-            print(f"Error opening or reading PDF file {self.file_path}: {e}")
+            logger.info(f"Error opening or reading PDF file {self.file_path}: {e}")
+           
     
     
 
@@ -75,7 +78,8 @@ class PdfProcess:
                     summary = task.result()
                     total_summary += summary + "\n"
                 except Exception as e:
-                    print(f"Error {e}")
+                    logger.error(f"Error with ThreadPoolExecuter: {e}")
+                    
 
         total_summary = total_summary.strip().replace("\n", " ")
         self.ai_summary = ai_request(
